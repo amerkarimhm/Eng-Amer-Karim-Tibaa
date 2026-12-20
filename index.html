@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eng Amer Karim · AK125 — طباعة / حاسبة تكلفة الطباعة والنسخة</title>
+<meta name="description" content="حاسبة تكلفة الطباعة: الورق والحبر وإهلاك الجهاز والكهرباء، تكلفة النسخة والصفحة، وسعر البيع بهامش ربح. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Engineering student and builder",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#1c2331;--ink2:#465064;--muted:#7d8798;--line:#dfe4ee;--bg:#f5f6fa;--panel:#fff;
+  --night:#101828;--paper:#fffdf6;--gold:#b8862f;--gold2:#e6b45c;--teal:#17607d;--red:#b3564a;
+  --r:16px;--sh:0 10px 28px rgba(20,28,44,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;line-height:1.85;font-size:16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--teal)}
+header{position:sticky;top:0;z-index:30;background:rgba(245,246,250,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(184,134,47,.16)}
+.badge{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;color:var(--muted);background:#fff}
+nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--ink2);text-decoration:none;font-size:14.5px;padding:6px 10px;border-radius:9px}
+nav a:hover{background:#fff;color:var(--teal)}
+.snd{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.snd:hover{border-color:var(--gold);color:var(--gold)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0e1524 0%,#16203a 55%,#233049 100%);color:#fff;border-bottom:1px solid var(--line)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .inner{position:relative;z-index:2;padding:52px 0 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+.hero h1{font-size:33px;line-height:1.45;margin:0 0 12px;font-weight:800}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{margin:0;color:#d5dbea;font-size:16.5px;max-width:48ch}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero .tags span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:3px 11px;font-size:13px;color:#e9eefb}
+.hcard{background:rgba(8,13,24,.6);border:1px solid rgba(255,255,255,.26);border-radius:var(--r);padding:16px 18px;backdrop-filter:blur(8px);box-shadow:0 14px 34px rgba(4,8,18,.35)}
+.hcard .lbl{font-size:13px;color:#e6ecfa}
+.hcard .big{font-size:40px;font-weight:800;letter-spacing:.5px;line-height:1.25;font-variant-numeric:tabular-nums}
+.hcard .sub{font-size:14px;color:#eef2fb;margin-top:2px}
+.hcard .row{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13.5px;color:#e6ecfa;border-top:1px solid rgba(255,255,255,.22);padding-top:10px}
+section{padding:42px 0}
+h2{font-size:25px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--ink2);margin:0 0 20px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:1fr 350px;gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.card h3{margin:0 0 14px;font-size:17px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+input[type=number],input[type=text],select{width:100%;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font:inherit;font-size:15px;background:#fdfdff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid rgba(23,96,125,.26);border-color:var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.seg{display:flex;gap:6px;background:#eceff7;border-radius:12px;padding:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button.on{background:#fff;color:var(--teal);font-weight:700;box-shadow:0 2px 8px rgba(20,28,44,.08)}
+.btn{border:0;border-radius:12px;padding:10px 15px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.06)}
+.total{background:linear-gradient(180deg,#fffaf0,#fff5e3);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.total .k{font-size:13.5px;color:#8a6413}
+.total .v{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;color:#7a5710;line-height:1.3}
+.total .s{font-size:13.5px;color:#8a6413}
+.rows{display:grid;gap:8px;margin-top:6px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fbfcff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:14.5px}
+.r b{font-variant-numeric:tabular-nums}
+.r .lbl{color:var(--ink2)}
+.bars{display:grid;gap:8px;margin-top:14px}
+.b{display:grid;grid-template-columns:88px 1fr 74px;gap:8px;align-items:center;font-size:13.5px;color:var(--ink2)}
+.b i{display:block;height:9px;border-radius:999px;background:var(--teal);width:0;transition:width .35s}
+.b.paper i{background:#b8862f}.b.ink i{background:#17607d}.b.dep i{background:#6b7a99}.b.elec i{background:#b3564a}
+.b .num{text-align:left;font-variant-numeric:tabular-nums;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+th{background:#f6f8fc;color:var(--ink2);font-size:13.5px;font-weight:700}
+tbody tr:hover{background:#fbfcff}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.presets button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.presets button:hover{border-color:var(--gold);color:var(--gold)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:15.5px}
+details p{color:var(--ink2);margin:8px 0 0;font-size:15px}
+.formula{background:#101a2b;color:#e9eefb;border-radius:12px;padding:14px 16px;font-size:14.5px;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;overflow:auto;line-height:1.9}
+.formula b{color:var(--gold2)}
+.steps{display:grid;gap:10px}
+.step{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.step .k{font-size:13px;color:var(--gold);font-weight:700}
+.step .d{color:var(--ink2);font-size:15px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+footer .frow{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer a{color:var(--ink2);text-decoration:none}
+footer a:hover{color:var(--teal)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+@keyframes slide{0%{transform:translateY(-14px);opacity:0}20%{opacity:1}100%{transform:translateY(96px);opacity:0}}
+.sheet{animation:slide 3.4s linear infinite}
+.sheet:nth-child(2){animation-delay:.9s}
+.sheet:nth-child(3){animation-delay:1.8s}
+.sheet:nth-child(4){animation-delay:2.6s}
+@keyframes sweep{0%{transform:translateX(-120px)}100%{transform:translateX(520px)}}
+.laser{animation:sweep 2.6s ease-in-out infinite alternate}
+@media (max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:18px;padding:34px 0 28px}
+  .hero h1{font-size:26px}
+  .grid{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr 1fr}
+  h2{font-size:22px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  input[type=number],input[type=text],select{font-size:14px;padding:8px 10px}
+  .hcard .big{font-size:33px}
+  .b{grid-template-columns:72px 1fr 64px;font-size:12.5px}
+  .hero h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hrow">
+    <div class="brand"><span class="dot"></span><span>Eng Amer Karim</span><span class="badge">AK125</span></div>
+    <nav>
+      <a href="#hasiba">الحاسبة</a>
+      <a href="#jadwal">جدول النسخ</a>
+      <a href="#hesab">إزاي بيحسب</a>
+      <a href="#asela">أسئلة</a>
+    </nav>
+    <button class="snd" id="sndBtn" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+<section class="hero">
+  <svg id="scene" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="pr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b3a56"/><stop offset="100%" stop-color="#18233a"/></linearGradient>
+      <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e9e4d6"/></linearGradient>
+    </defs>
+    <g opacity=".55">
+      <rect x="60" y="40" width="880" height="2" fill="#3a4a6a"/>
+      <rect x="60" y="150" width="880" height="1" fill="#2a3752"/>
+      <rect x="60" y="260" width="880" height="1" fill="#2a3752"/>
+    </g>
+    <g transform="translate(600,70)">
+      <rect x="0" y="0" width="300" height="150" rx="14" fill="url(#pr)" stroke="#3b4d70"/>
+      <rect x="18" y="18" width="180" height="34" rx="8" fill="#0d1626" stroke="#33445f"/>
+      <rect x="18" y="70" width="264" height="12" rx="6" fill="#0d1626" stroke="#33445f"/>
+      <rect x="230" y="16" width="52" height="30" rx="7" fill="#1c2a42" stroke="#3b4d70"/>
+      <circle cx="256" cy="31" r="6" fill="#e6b45c"/>
+      <rect x="40" y="104" width="220" height="10" rx="5" fill="#22314b"/>
+      <rect class="laser" x="40" y="104" width="46" height="10" rx="5" fill="#7fd0e8" opacity=".85"/>
+      <rect x="120" y="146" width="60" height="8" rx="4" fill="#2b3a56"/>
+    </g>
+    <g transform="translate(660,214)">
+      <rect x="0" y="60" width="180" height="46" rx="8" fill="#16203a" stroke="#33445f"/>
+      <g>
+        <rect class="sheet" x="18" y="0" width="60" height="78" rx="3" fill="url(#pg)"/>
+        <rect class="sheet" x="88" y="0" width="60" height="78" rx="3" fill="url(#pg)"/>
+        <rect class="sheet" x="158" y="0" width="60" height="78" rx="3" fill="url(#pg)"/>
+        <rect class="sheet" x="228" y="0" width="60" height="78" rx="3" fill="url(#pg)"/>
+      </g>
+    </g>
+    <g opacity=".9" transform="translate(90,120)">
+      <rect x="0" y="0" width="150" height="200" rx="6" fill="url(#pg)" stroke="#c9c2b0"/>
+      <rect x="16" y="24" width="118" height="7" rx="3" fill="#c3bda9"/>
+      <rect x="16" y="42" width="96" height="7" rx="3" fill="#cfc9b7"/>
+      <rect x="16" y="60" width="110" height="7" rx="3" fill="#c3bda9"/>
+      <rect x="16" y="78" width="70" height="7" rx="3" fill="#cfc9b7"/>
+      <rect x="16" y="110" width="118" height="7" rx="3" fill="#c3bda9"/>
+      <rect x="16" y="128" width="88" height="7" rx="3" fill="#cfc9b7"/>
+      <rect x="16" y="160" width="40" height="7" rx="3" fill="#b8862f" opacity=".7"/>
+    </g>
+  </svg>
+  <div class="wrap inner">
+    <div>
+      <h1>تكلفة الطباعة، <em>ورقة بورقة</em>، قبل ما تطبع</h1>
+      <p>احسب الورق والحبر وإهلاك الجهاز والكهرباء، واعرف تكلفة النسخة والصفحة، والسعر اللي تكسب فيه. الحساب كله في المتصفح.</p>
+      <div class="tags"><span>وجهين</span><span>تغطية حبر</span><span>إهلاك الجهاز</span><span>هامش ربح</span></div>
+    </div>
+    <div class="hcard">
+      <div class="lbl">تكلفة النسخة</div>
+      <div class="big" id="heroCopy">—</div>
+      <div class="sub" id="heroTotal">—</div>
+      <div class="row"><span id="heroSheets">—</span><span id="heroPages">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="hasiba">
+  <div class="wrap">
+    <h2>الحاسبة</h2>
+    <p class="lead">غيّر أي رقم والتكلفة بتتحدث على طول. الأرقام كلها بالعملة اللي تكتبها.</p>
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="card">
+        <h3>الورق والطباعة</h3>
+        <div class="two">
+          <div class="field"><label for="pages">عدد الصفحات في النسخة</label><input type="number" id="pages" min="1" step="1" value="24"></div>
+          <div class="field"><label for="copies">عدد النسخ</label><input type="number" id="copies" min="1" step="1" value="10"></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label>الطباعة على</label>
+            <div class="seg" id="dupSeg">
+              <button type="button" data-dup="0" class="on">وجه واحد</button>
+              <button type="button" data-dup="1">وجهين</button>
+            </div>
+          </div>
+          <div class="field"><label for="packPrice">سعر رزمة الورق (ج.م)</label><input type="number" id="packPrice" min="0" step="1" value="210"></div>
+        </div>
+        <div class="three">
+          <div class="field"><label for="packSheets">أفرخ في الرزمة</label><input type="number" id="packSheets" min="1" step="1" value="500"></div>
+          <div class="field"><label for="cartPrice">سعر الخرطوشة</label><input type="number" id="cartPrice" min="0" step="1" value="900"></div>
+          <div class="field"><label for="cartYield">صفحات الخرطوشة</label><input type="number" id="cartYield" min="1" step="1" value="1600"></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="coverage">تغطية الحبر للصفحة</label>
+            <select id="coverage">
+              <option value="5">5% — نص عادي</option>
+              <option value="10" selected>10% — نص وصور خفيفة</option>
+              <option value="20">20% — صور</option>
+              <option value="40">40% — ملون غني</option>
+            </select>
+          </div>
+          <div class="field"><label for="cur">العملة</label><input type="text" id="cur" value="ج.م" maxlength="6"></div>
+        </div>
+        <h3 style="margin-top:20px">الجهاز والكهرباء</h3>
+        <div class="three">
+          <div class="field"><label for="printerPrice">سعر الطابعة</label><input type="number" id="printerPrice" min="0" step="10" value="6000"></div>
+          <div class="field"><label for="lifePages">عمرها بالصفحات</label><input type="number" id="lifePages" min="1" step="1000" value="30000"></div>
+          <div class="field"><label for="watts">قدرتها (واط)</label><input type="number" id="watts" min="0" step="10" value="350"></div>
+        </div>
+        <div class="three">
+          <div class="field"><label for="secPerPage">ثواني الصفحة</label><input type="number" id="secPerPage" min="0" step="0.5" value="6"></div>
+          <div class="field"><label for="kwh">سعر الكيلوواط/ساعة</label><input type="number" id="kwh" min="0" step="0.1" value="3"></div>
+          <div class="field"><label for="salePrice">سعر بيع النسخة (اختياري)</label><input type="number" id="salePrice" min="0" step="1" value="0"></div>
+        </div>
+      </div>
+      <aside class="card">
+        <h3>النتيجة</h3>
+        <div class="total">
+          <div class="k">التكلفة الكلية</div>
+          <div class="v" id="totalV">—</div>
+          <div class="s" id="totalS">—</div>
+        </div>
+        <div class="rows">
+          <div class="r"><span class="lbl">الورق</span><b id="rPaper">—</b></div>
+          <div class="r"><span class="lbl">الحبر</span><b id="rInk">—</b></div>
+          <div class="r"><span class="lbl">إهلاك الجهاز</span><b id="rDep">—</b></div>
+          <div class="r"><span class="lbl">الكهرباء</span><b id="rElec">—</b></div>
+          <div class="r"><span class="lbl">تكلفة النسخة</span><b id="rCopy">—</b></div>
+          <div class="r"><span class="lbl">تكلفة الصفحة</span><b id="rPage">—</b></div>
+        </div>
+        <div class="bars" id="bars">
+          <div class="b paper"><span>الورق</span><span><i id="bPaper"></i></span><span class="num" id="nPaper">—</span></div>
+          <div class="b ink"><span>الحبر</span><span><i id="bInk"></i></span><span class="num" id="nInk">—</span></div>
+          <div class="b dep"><span>الجهاز</span><span><i id="bDep"></i></span><span class="num" id="nDep">—</span></div>
+          <div class="b elec"><span>الكهرباء</span><span><i id="bElec"></i></span><span class="num" id="nElec">—</span></div>
+        </div>
+        <div class="r" style="margin-top:14px"><span class="lbl">سعر مقترح بهامش 30%</span><b id="rSuggest">—</b></div>
+        <div class="r" style="margin-top:8px"><span class="lbl">الربح من الطلب</span><b id="rProfit">—</b></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn" id="copyBtn" type="button">انسخ النتيجة</button>
+          <button class="btn ghost" id="resetBtn" type="button">رجّع الافتراضي</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="jadwal" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>جدول النسخ</h2>
+    <p class="lead">نفس الإعدادات بعدد نسخ مختلف: التكلفة الكلية وتكلفة النسخة وسعرها بهامش 30%.</p>
+    <div class="scroll" style="overflow:auto;border:1px solid var(--line);border-radius:12px">
+      <table>
+        <thead><tr><th>عدد النسخ</th><th>التكلفة الكلية</th><th>تكلفة النسخة</th><th>سعر بهامش 30%</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="tableNote">—</p>
+  </div>
+</section>
+
+<section id="hesab">
+  <div class="wrap">
+    <h2>إزاي بيحسب</h2>
+    <p class="lead">أربع بنود بس، وكل واحد ليه معادلة واضحة. مفيش أرقام مخفية.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>المعادلات</h3>
+        <div class="formula">
+sheets = duplex ? ceil(pages / 2) : pages<br>
+<b>paper = copies · sheets · packPrice / packSheets</b><br><br>
+inkPerPage = cartPrice / cartYield · (coverage / 5)<br>
+<b>ink = copies · pages · inkPerPage</b><br><br>
+<b>dep = copies · pages · printerPrice / lifePages</b><br><br>
+hours = copies · pages · secPerPage / 3600<br>
+<b>elec = hours · watts / 1000 · kwhPrice</b><br><br>
+total = paper + ink + dep + elec<br>
+costPerCopy = total / copies<br>
+price = costPerCopy / (1 − margin)
+        </div>
+        <p style="color:var(--ink2);margin-bottom:0">عمر الخرطوشة معرّف عند تغطية 5%، فأي تغطية أعلى بتقسّم العمر على النسبة: 10% معناها نص العمر، و20% معناها ربع العمر.</p>
+      </div>
+      <aside class="card">
+        <h3>ملاحظات</h3>
+        <div class="steps">
+          <div class="step"><div class="k">1</div><div class="d">الورق بيتحسب بالأفرخ مش بالصفحات، فوجهين بيوفّر نص الورق بالظبط.</div></div>
+          <div class="step"><div class="k">2</div><div class="d">الحبر أغلى بند في الطباعة المنزلية، وبيتأثر بالتغطية أكتر من أي حاجة تانية.</div></div>
+          <div class="step"><div class="k">3</div><div class="d">إهلاك الجهاز بيفرّق في الطلبات الكبيرة بس، لأنه صغير لكل صفحة.</div></div>
+          <div class="step"><div class="k">4</div><div class="d">الهامش 30% معناه إن السعر = التكلفة ÷ 0.7، مش التكلفة × 1.3 — الفرق بيبان في الطلبات الكبيرة.</div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="asela" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>أسئلة</h2>
+    <p class="lead">أسئلة بتتكرر من أي حد بيطبع لوحده.</p>
+    <details><summary>ليه الورق بيتحسب بالأفرخ؟</summary><p>لأنك بتشتري رزم أفرخ، والطابعة بتحط فرخ واحد لكل صفحتين لو الطباعة وجهين. فالمعادلة بتبدأ بعدد الأفرخ = عدد الصفحات ÷ 2 (بالتقريب لفوق) لو وجهين.</p></details>
+    <details><summary>إيه حكاية تغطية 5%؟</summary><p>الشركات بتقيس عمر الخرطوشة على صفحة فيها 5% حبر بس. لو صفحتك فيها صور أو خلفية ملونة، الحبر اللي بيتحرق أكتر من كده بكتير، فالعمر بيقصر بنفس النسبة.</p></details>
+    <details><summary>أحسب إهلاك الطابعة إزاي؟</summary><p>سعر الطابعة ÷ العمر الافتراضي بالصفحات = نصيب الصفحة الواحدة. طابعة بـ6000 وعمرها 30000 صفحة معناها 0.2 للصفحة. لو الطباعة عند مكتب بره، البند ده مش عليك.</p></details>
+    <details><summary>ليه الكهرباء بند صغير؟</summary><p>لأن الطابعة بتستهلك وقت الطباعة بس. طابعة 350 واط بتطبع 6 ثواني للصفحة معناها حوالي 0.0006 كيلوواط/ساعة للصفحة، وده جزء من قرش.</p></details>
+    <details><summary>أحسب سعر البيع إزاي؟</summary><p>السعر = تكلفة النسخة ÷ (1 − نسبة الربح). لو التكلفة 10 وعايز ربح 30%، السعر 14.3 مش 13، لأن الربح نسبة من السعر مش من التكلفة.</p></details>
+    <details><summary>الحاسبة دي تنفع لمكتبة أو مركز طباعة؟</summary><p>تنفع كبداية، بس مركز الطباعة عنده بنود زيادة: صيانة، إيجار، عمالة، هالك ورق، وضريبة. الحاسبة دي للورق والحبر والجهاز والكهرباء بس، وبتديك أرضية التكلفة اللي تبني عليها.</p></details>
+    <details><summary>الأرقام بتتبعت لحاجة؟</summary><p>لأ. كل الحساب في المتصفح، مفيش أي طلب شبكة، ومفيش تخزين.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><strong>Eng Amer Karim</strong> · <span class="badge">AK125</span> — طباعة / حاسبة تكلفة الطباعة</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">eng-amer-karim.vercel.app</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var DEFAULTS={pages:24,copies:10,dup:0,packPrice:210,packSheets:500,cartPrice:900,cartYield:1600,coverage:10,printerPrice:6000,lifePages:30000,watts:350,secPerPage:6,kwh:3,salePrice:0,cur:"ج.م"};
+var st=Object.assign({},DEFAULTS);
+var PRESETS=[
+  {n:"ورق أبيض وأسود",v:{pages:24,copies:10,dup:1,coverage:10,cartPrice:900,cartYield:1600}},
+  {n:"ملزمة 32 صفحة",v:{pages:32,copies:25,dup:1,coverage:5,cartPrice:900,cartYield:1600}},
+  {n:"ملون غني",v:{pages:12,copies:5,dup:0,coverage:40,cartPrice:1400,cartYield:600}},
+  {n:"صفحة واحدة × 200",v:{pages:1,copies:200,dup:0,coverage:10}}
+];
+
+function num(v,d){v=parseFloat(v);return isFinite(v)&&v>=0?v:d}
+function money(x){
+  if(!isFinite(x))return "—";
+  var a=Math.abs(x);
+  var s=a>=100?x.toFixed(1):a>=10?x.toFixed(2):x.toFixed(3);
+  return trim(s)+" "+st.cur;
+}
+function trim(s){return s.replace(/\.?0+$/,"").replace(/(\.\d*?)0+$/,"$1")}
+function calc(o){
+  var pages=Math.max(1,Math.round(o.pages)),copies=Math.max(1,Math.round(o.copies));
+  var sheetsPer=o.dup?Math.ceil(pages/2):pages;
+  var sheets=sheetsPer*copies;
+  var paperPerSheet=o.packSheets>0?o.packPrice/o.packSheets:0;
+  var paper=sheets*paperPerSheet;
+  var inkPerPage=o.cartYield>0?(o.cartPrice/o.cartYield)*(o.coverage/5):0;
+  var ink=pages*copies*inkPerPage;
+  var dep=o.lifePages>0?(pages*copies*o.printerPrice/o.lifePages):0;
+  var hours=(pages*copies*o.secPerPage)/3600;
+  var elec=hours*(o.watts/1000)*o.kwh;
+  var total=paper+ink+dep+elec;
+  return {pages:pages,copies:copies,sheets:sheets,sheetsPer:sheetsPer,paper:paper,ink:ink,dep:dep,elec:elec,total:total,
+          perCopy:total/copies,perPage:total/(pages*copies),inkPerPage:inkPerPage,paperPerSheet:paperPerSheet,
+          suggest:(total/copies)/0.7};
+}
+
+function render(){
+  readUI();
+  var r=calc(st);
+  $("#totalV").textContent=money(r.total);
+  $("#totalS").textContent=r.copies+" نسخة × "+r.pages+" صفحة — "+r.sheets+" فرخ";
+  $("#rPaper").textContent=money(r.paper);
+  $("#rInk").textContent=money(r.ink);
+  $("#rDep").textContent=money(r.dep);
+  $("#rElec").textContent=money(r.elec);
+  $("#rCopy").textContent=money(r.perCopy);
+  $("#rPage").textContent=money(r.perPage);
+  $("#rSuggest").textContent=money(r.suggest);
+  var profit=st.salePrice>0?(st.salePrice-r.perCopy)*r.copies:null;
+  $("#rProfit").textContent=profit===null?"حدّد سعر البيع":money(profit)+(profit<0?" (خسارة)":"");
+  var pct=function(x){return r.total>0?Math.max(0,Math.min(100,x/r.total*100)):0};
+  $("#bPaper").style.width=pct(r.paper)+"%";
+  $("#bInk").style.width=pct(r.ink)+"%";
+  $("#bDep").style.width=pct(r.dep)+"%";
+  $("#bElec").style.width=pct(r.elec)+"%";
+  $("#nPaper").textContent=Math.round(pct(r.paper))+"%";
+  $("#nInk").textContent=Math.round(pct(r.ink))+"%";
+  $("#nDep").textContent=Math.round(pct(r.dep))+"%";
+  $("#nElec").textContent=Math.round(pct(r.elec))+"%";
+  $("#heroCopy").textContent=money(r.perCopy);
+  $("#heroTotal").textContent="إجمالي "+money(r.total);
+  $("#heroSheets").textContent=r.sheets+" فرخ";
+  $("#heroPages").textContent=(r.pages*r.copies)+" صفحة مطبوعة";
+  renderTable();
+  return r;
+}
+function renderTable(){
+  var tb=$("#tbody");tb.innerHTML="";
+  [1,5,10,25,50,100,250,500].forEach(function(c){
+    var o=Object.assign({},st,{copies:c}),r=calc(o);
+    var tr=document.createElement("tr");
+    if(c===st.copies)tr.style.background="#fff8ea";
+    tr.innerHTML="<td>"+c+"</td><td>"+money(r.total)+"</td><td>"+money(r.perCopy)+"</td><td>"+money(r.suggest)+"</td>";
+    tb.appendChild(tr);
+  });
+  $("#tableNote").textContent="نفس الصفحات ("+st.pages+") ونفس الإعدادات — الأرقام بالـ"+st.cur+".";
+}
+function readUI(){
+  st.pages=num($("#pages").value,DEFAULTS.pages);
+  st.copies=num($("#copies").value,DEFAULTS.copies);
+  st.packPrice=num($("#packPrice").value,DEFAULTS.packPrice);
+  st.packSheets=Math.max(1,num($("#packSheets").value,DEFAULTS.packSheets));
+  st.cartPrice=num($("#cartPrice").value,DEFAULTS.cartPrice);
+  st.cartYield=Math.max(1,num($("#cartYield").value,DEFAULTS.cartYield));
+  st.coverage=num($("#coverage").value,DEFAULTS.coverage);
+  st.printerPrice=num($("#printerPrice").value,DEFAULTS.printerPrice);
+  st.lifePages=Math.max(1,num($("#lifePages").value,DEFAULTS.lifePages));
+  st.watts=num($("#watts").value,DEFAULTS.watts);
+  st.secPerPage=num($("#secPerPage").value,DEFAULTS.secPerPage);
+  st.kwh=num($("#kwh").value,DEFAULTS.kwh);
+  st.salePrice=num($("#salePrice").value,0);
+  st.cur=($("#cur").value||DEFAULTS.cur).trim()||DEFAULTS.cur;
+}
+function apply(o){
+  st=Object.assign({},st,o);
+  $("#pages").value=st.pages;$("#copies").value=st.copies;
+  $("#packPrice").value=st.packPrice;$("#packSheets").value=st.packSheets;
+  $("#cartPrice").value=st.cartPrice;$("#cartYield").value=st.cartYield;
+  $("#coverage").value=String(st.coverage);
+  $("#printerPrice").value=st.printerPrice;$("#lifePages").value=st.lifePages;
+  $("#watts").value=st.watts;$("#secPerPage").value=st.secPerPage;$("#kwh").value=st.kwh;
+  $("#salePrice").value=st.salePrice;$("#cur").value=st.cur;
+  document.querySelectorAll("#dupSeg button").forEach(function(b){b.classList.toggle("on",(+b.getAttribute("data-dup"))===st.dup)});
+  render();
+}
+var AC=null;
+function ctx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}return AC}
+var sndOn=false;
+function tick(freq){
+  if(!sndOn)return;var a=ctx();if(!a)return;
+  var o=a.createOscillator(),g=a.createGain();
+  o.type="triangle";o.frequency.value=freq||520;
+  g.gain.setValueAtTime(0.0001,a.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.07,a.currentTime+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+0.28);
+  o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.3);
+}
+function init(){
+  var box=$("#presets");
+  PRESETS.forEach(function(p){
+    var b=document.createElement("button");b.type="button";b.textContent=p.n;
+    b.addEventListener("click",function(){apply(p.v);tick(560)});
+    box.appendChild(b);
+  });
+  ["pages","copies","packPrice","packSheets","cartPrice","cartYield","coverage","printerPrice","lifePages","watts","secPerPage","kwh","salePrice","cur"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",function(){render()});
+  });
+  document.querySelectorAll("#dupSeg button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#dupSeg button").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");st.dup=+b.getAttribute("data-dup");render();tick(600);
+    });
+  });
+  $("#resetBtn").addEventListener("click",function(){apply(DEFAULTS);tick(420)});
+  $("#copyBtn").addEventListener("click",function(){
+    var r=calc(st);
+    var lines=["تكلفة الطباعة — "+st.pages+" صفحة × "+st.copies+" نسخة","الورق: "+money(r.paper),"الحبر: "+money(r.ink),"إهلاك الجهاز: "+money(r.dep),"الكهرباء: "+money(r.elec),"الإجمالي: "+money(r.total),"تكلفة النسخة: "+money(r.perCopy),"تكلفة الصفحة: "+money(r.perPage),"سعر بهامش 30%: "+money(r.suggest)];
+    var txt=lines.join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){flash("اتنسخت")},function(){fb(txt)})}else fb(txt);
+    tick(680);
+  });
+  $("#sndBtn").addEventListener("click",function(){
+    sndOn=!sndOn;this.textContent="الصوت: "+(sndOn?"شغال":"مقفول");
+    if(sndOn){var a=ctx();if(a&&a.state==="suspended")a.resume();tick(520)}
+  });
+  apply(DEFAULTS);
+}
+function fb(t){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");flash("اتنسخت")}catch(e){}document.body.removeChild(ta)}
+function flash(m){var b=$("#copyBtn"),o=b.textContent;b.textContent=m;setTimeout(function(){b.textContent=o},1400)}
+
+window.__tibaa={
+  state:function(){return Object.assign({},st)},
+  calc:function(o){return calc(Object.assign({},st,o||{}))},
+  money:money,
+  set:function(o){apply(o)},
+  table:function(){return {rows:document.querySelectorAll("#tbody tr").length,first:document.querySelector("#tbody tr").innerText.replace(/\s+/g," ").trim()}}
+};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+</body>
+</html>
